@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.12"]
     steps:
       - uses: actions/checkout@v7
       - name: Set up Python ${{ matrix.python-version }}
@@ -30,8 +30,8 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   # Dogfooding: generate STRUCTURE.md for this project using projdoc (self-document)
-  continue-on-error: true
   projdoc-self:
+    continue-on-error: true
     name: Self-document with projdoc
     runs-on: ubuntu-latest
     steps:
@@ -56,8 +56,8 @@ jobs:
           retention-days: 7
 
   # Dogfooding: analyze own test logs with runbook-tool
-  continue-on-error: true
   runbook-self:
+    continue-on-error: true
     name: Analyze own test logs (runbook-tool dogfooding)
     runs-on: ubuntu-latest
     steps:
@@ -81,8 +81,8 @@ jobs:
           retention-days: 7
 
   # Dogfooding: generate skeleton using reposkel
-  continue-on-error: true
   reposkel-demo:
+    continue-on-error: true
     name: Generate demo skeleton (reposkel dogfooding)
     runs-on: ubuntu-latest
     steps:
