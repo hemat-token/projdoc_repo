@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+  # Dogfooding: generate STRUCTURE.md for this project using projdoc (self-document)
+  projdoc-self:
+    name: Self-document with projdoc
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install projdoc (self)
+        run: pip install -e .
+      - name: Generate STRUCTURE.md (self)
+        run: python -m projdoc . --lang en -o STRUCTURE.md
+      - name: Verify STRUCTURE.md exists and has content
+        run: |
+          test -f STRUCTURE.md
+          wc -l STRUCTURE.md
+      - name: Upload STRUCTURE.md
+        uses: actions/upload-artifact@v4
+        with:
+          name: structure-md-self
+          path: STRUCTURE.md
+          retention-days: 7
+
+  # Dogfooding: analyze own test logs with runbook-tool
+  runbook-self:
+    name: Analyze own test logs (runbook-tool dogfooding)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install runbook-tool
+        run: pip install git+https://github.com/<OWNER>/runbook-tool@main
+      - name: Run tests to generate logs
+        run: python -m unittest discover -s tests -v 2>&1 | tee unittest.log || true
+      - name: Run runbook-tool on unittest log
+        run: |
+          python -m runbookgen . --log-file unittest.log --format markdown,ai --output runbook-out || true
+      - name: Upload runbook
+        uses: actions/upload-artifact@v4
+        with:
+          name: runbook-self
+          path: runbook-out/
+          retention-days: 7
+
+  # Dogfooding: generate skeleton using reposkel
+  reposkel-demo:
+    name: Generate demo skeleton (reposkel dogfooding)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install reposkel
+        run: pip install git+https://github.com/<OWNER>/reposkel@main
+      - name: Generate demo python project skeleton
+        run: |
+          reposkel init "demo-python" --type python --author "Demo" --description "Demo project" --owner demo --no-ci --dry-run
+        continue-on-error: true

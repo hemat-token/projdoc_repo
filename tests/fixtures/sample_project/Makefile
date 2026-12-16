@@ -1,0 +1,6 @@
+# Perintah build proyek.
+build: ## Kompilasi semua
+	go build ./...
+
+test:
+	go test ./...

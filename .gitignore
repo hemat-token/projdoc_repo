@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.idea/
+.vscode/
+# keluaran tool saat dijalankan pada project ini sendiri
+/STRUCTURE.md
+/STRUCTURE.notes.json
+/STRUCTURE.json

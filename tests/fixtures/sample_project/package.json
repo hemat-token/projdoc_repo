@@ -1,0 +1,6 @@
+{
+  "name": "sample-web",
+  "version": "1.0.0",
+  "scripts": {"start": "node web/server.js"},
+  "dependencies": {"express": "^4.19.0"}
+}

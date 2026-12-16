@@ -1,0 +1,14 @@
+// Definisi layanan pengguna.
+syntax = "proto3";
+package demo.v1;
+
+message User {
+  string id = 1;
+  repeated string tags = 2;
+}
+
+enum Role { ROLE_UNKNOWN = 0; ROLE_ADMIN = 1; }
+
+service UserService {
+  rpc GetUser(GetUserRequest) returns (User);
+}
