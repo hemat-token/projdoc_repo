@@ -8,14 +8,13 @@ dynamic = ["version"]
 description = "Generate one STRUCTURE.md for any project: structure, declarations, routes, APIs, dependencies and a call map, in 37 languages, with zero dependencies."
 readme = "README.md"
 requires-python = ">=3.8"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "projdoc contributors"}]
 keywords = ["documentation", "code-structure", "repo-map", "llm-context", "static-analysis", "markdown"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Console",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.8",
