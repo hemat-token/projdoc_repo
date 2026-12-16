@@ -48,7 +48,7 @@ jobs:
           test -f STRUCTURE.md
           wc -l STRUCTURE.md
       - name: Upload STRUCTURE.md
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: structure-md-self
           path: STRUCTURE.md
@@ -72,7 +72,7 @@ jobs:
         run: |
           python -m runbookgen . --log-file unittest.log --format markdown,ai --output runbook-out || true
       - name: Upload runbook
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: runbook-self
           path: runbook-out/
