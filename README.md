@@ -4,12 +4,12 @@
 declarations, routes, APIs, dependencies and a function call map — for **37 programming languages** plus common
 config formats. Pure Python standard library: nothing to install, nothing to configure.
 
-[![CI](https://github.com/<OWNER>/projdoc/actions/workflows/ci.yml/badge.svg)](https://github.com/<OWNER>/projdoc/actions/workflows/ci.yml)
+[![CI](https://github.com/hemat-token/projdoc/actions/workflows/ci.yml/badge.svg)](https://github.com/hemat-token/projdoc/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/projdoc)](https://pypi.org/project/projdoc/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 
-**Ecosystem:** [source-navigator](https://github.com/<OWNER>/source-navigator) · [runbook-tool](https://github.com/<OWNER>/runbook-tool) · [reposkel](https://github.com/<OWNER>/reposkel) — *4 tools that dogfood each other in CI*
+**Ecosystem:** [source-navigator](https://github.com/hemat-token/source-navigator) · [runbook-tool](https://github.com/hemat-token/runbook-tool) · [reposkel](https://github.com/hemat-token/reposkel) — *4 tools that dogfood each other in CI*
 
 > 🇮🇩 Dokumentasi Bahasa Indonesia: [README.id.md](README.id.md)
 
@@ -122,9 +122,9 @@ Project ini **dibangun saling pakai** dengan 3 tools saudara — lihat CI [`.git
 
 | Tool | Peran di CI projdoc |
 |------|---------------------|
-| **[source-navigator](https://github.com/<OWNER>/source-navigator)** | (opsional) Navigasi Kotlin jika ada file `.kt` di project |
-| **[runbook-tool](https://github.com/<OWNER>/runbook-tool)** | Analisis log `unittest` sendiri → hasil `ai-task.md` (lihat artifact `runbook-self`) |
-| **[reposkel](https://github.com/<OWNER>/reposkel)** | Template CI ini di-generate via reposkel `--type python` |
+| **[source-navigator](https://github.com/hemat-token/source-navigator)** | (opsional) Navigasi Kotlin jika ada file `.kt` di project |
+| **[runbook-tool](https://github.com/hemat-token/runbook-tool)** | Analisis log `unittest` sendiri → hasil `ai-task.md` (lihat artifact `runbook-self`) |
+| **[reposkel](https://github.com/hemat-token/reposkel)** | Template CI ini di-generate via reposkel `--type python` |
 
 > Artifact CI: `structure-md-self` (self-document), `runbook-self`, `reposkel-demo`.
 

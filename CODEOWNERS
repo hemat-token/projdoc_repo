@@ -1,0 +1,29 @@
+# projdoc - Code Owners
+
+# Global owners (fallback)
+* @hemat-token
+
+# Core pipeline
+/projdoc/cli/ @hemat-token
+/projdoc/scanner.py @hemat-token
+/projdoc/project.py @hemat-token
+
+# Analyzers (per-language)
+/projdoc/analyzers/ @hemat-token
+
+# Call graph
+/projdoc/callgraph.py @hemat-token
+
+# Rendering
+/projdoc/render/ @hemat-token
+
+# Configuration
+/projdoc/config.py @hemat-token
+/projdoc/i18n.py @hemat-token
+/projdoc/notes.py @hemat-token
+
+# Tests
+/tests/ @hemat-token
+
+# Documentation
+/docs/ @hemat-token
