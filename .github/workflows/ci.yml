@@ -67,7 +67,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install runbook-tool
-        run: pip install git+https://github.com/hemat-token/runbook-tool@main
+        run: pip install git+https://github.com/hemat-token/runbook-tool@master
       - name: Run tests to generate logs
         run: python -m pytest tests/ -v 2>&1 | tee pytest.log || true
       - name: Run runbook-tool on pytest log
@@ -92,7 +92,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install reposkel
-        run: pip install git+https://github.com/hemat-token/reposkel@main
+        run: pip install git+https://github.com/hemat-token/reposkel@master
       - name: Generate demo python project skeleton
         run: |
           reposkel init "demo-python" --type python --author "Demo" --description "Demo project" --owner demo --no-ci --dry-run
